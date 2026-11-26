@@ -21,6 +21,7 @@ public class MvvProvider: AbstractEfaWebProvider {
             "SS2": LineStyle(shape: .circle, backgroundColor: LineStyle.parseColor("#76b82a"), foregroundColor: LineStyle.white),
             "SS3": LineStyle(shape: .circle, backgroundColor: LineStyle.parseColor("#951b81"), foregroundColor: LineStyle.white),
             "SS4": LineStyle(shape: .circle, backgroundColor: LineStyle.parseColor("#e30613"), foregroundColor: LineStyle.white),
+            "SS5": LineStyle(shape: .circle, backgroundColor: LineStyle.parseColor("#005e82"), foregroundColor: LineStyle.white),
             "SS6": LineStyle(shape: .circle, backgroundColor: LineStyle.parseColor("#00975f"), foregroundColor: LineStyle.white),
             "SS7": LineStyle(shape: .circle, backgroundColor: LineStyle.parseColor("#943126"), foregroundColor: LineStyle.white),
             "SS8": LineStyle(shape: .circle, backgroundColor: LineStyle.black, foregroundColor: LineStyle.parseColor("#ffcc00"), borderColor: LineStyle.gray),
@@ -34,7 +35,7 @@ public class MvvProvider: AbstractEfaWebProvider {
             "T18": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#13a538"), foregroundColor: LineStyle.white),
             "T19": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#e30613"), foregroundColor: LineStyle.white),
             "T20": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#16bae7"), foregroundColor: LineStyle.white),
-            "T21": LineStyle(shape: .rect, backgroundColor: LineStyle.white, foregroundColor: LineStyle.parseColor("#16bae7"), borderColor: LineStyle.parseColor("#16bae7")),
+            "T21": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#C28C38"), foregroundColor: LineStyle.white),
             "T22": LineStyle(shape: .rect, backgroundColor: LineStyle.white, foregroundColor: LineStyle.parseColor("#16bae7"), borderColor: LineStyle.parseColor("#16bae7")),
             "T23": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#bccf00"), foregroundColor: LineStyle.white),
             "T25": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#f1919c"), foregroundColor: LineStyle.white),
@@ -55,7 +56,8 @@ public class MvvProvider: AbstractEfaWebProvider {
             "UU5": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#bc7a00"), foregroundColor: LineStyle.white),
             "UU6": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#0065ae"), foregroundColor: LineStyle.white),
             "UU7": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#52822f"), backgroundColor2: LineStyle.parseColor("#c20831"), foregroundColor: LineStyle.white, borderColor: 0),
-            "UU8": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#c20831"), backgroundColor2: LineStyle.parseColor("#ec6726"), foregroundColor: LineStyle.white, borderColor: 0)
+            "UU8": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#c20831"), backgroundColor2: LineStyle.parseColor("#ec6726"), foregroundColor: LineStyle.white, borderColor: 0),
+            "SEV": LineStyle(shape: .rounded, backgroundColor: LineStyle.parseColor("#FF0000"), foregroundColor: LineStyle.white),
         ]
     }
     
