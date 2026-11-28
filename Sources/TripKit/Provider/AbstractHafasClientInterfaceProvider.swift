@@ -769,6 +769,9 @@ public class AbstractHafasClientInterfaceProvider: AbstractHafasProvider {
         case "2": direction = .outward
         default: direction = nil
         }
+        if let lineAttrs = l.attr, !lineAttrs.isEmpty {
+            attrs = Array(Set(lineAttrs).union(attrs ?? []))
+        }
         let line = Line(id: l.id, network: l.network, product: l.product, label: l.label, name: l.name, number: l.number, vehicleNumber: l.vehicleNumber, style: l.style, attr: attrs, message: l.message, direction: direction)
         
         // Parse line destination
@@ -1075,8 +1078,11 @@ public class AbstractHafasClientInterfaceProvider: AbstractHafasProvider {
             let number = prod["number"].string
             let oprIndex = prod["oprX"].int ?? -1
             let op = oprIndex == -1 ? nil : operators?[safe: oprIndex]
-            let cls = prod["cls"].int ?? -1
-            let product = cls == -1 ? nil : try intToProduct(productInt: cls)
+            let cls = prod["cls"].int
+            var product: Product?
+            if let cls = cls {
+                product = try intToProduct(productInt: cls)
+            }
             let id = prod["prodCtx", "lineId"].string
 
             var vehicleNumber = prod["prodCtx", "num"].string
@@ -1084,7 +1090,7 @@ public class AbstractHafasClientInterfaceProvider: AbstractHafasProvider {
                 vehicleNumber = nil
             }
 
-            lines.append(newLine(id: id, network: op, product: product, name: name, shortName: nameS, number: number, vehicleNumber: vehicleNumber))
+            lines.append(newLine(id: id, network: op, product: product, cls: cls, name: name, shortName: nameS, number: number, vehicleNumber: vehicleNumber))
         }
         return lines
     }
@@ -1420,7 +1426,7 @@ public class AbstractHafasClientInterfaceProvider: AbstractHafasProvider {
         }
     }
     
-    func newLine(id: String?, network: String?, product: Product?, name: String?, shortName: String?, number: String?, vehicleNumber: String?) -> Line {
+    func newLine(id: String?, network: String?, product: Product?, cls: Int?, name: String?, shortName: String?, number: String?, vehicleNumber: String?) -> Line {
         let longName: String?
         if let name = name {
             longName = name + (number != nil && !name.hasSuffix(number!) ? "(\(number!))" : "")
