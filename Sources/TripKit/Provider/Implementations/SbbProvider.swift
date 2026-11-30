@@ -892,6 +892,7 @@ public class SbbProvider: AbstractNetworkProvider {
         guard let from = gql_parsePlace(json: tripSummary["firstStopPlace"]), let to = gql_parsePlace(json: tripSummary["lastStopPlace"]) else {
             throw ParseError(reason: "failed to parse trip from/to")
         }
+        let alternateText = tripSummary["tripStatus"]["alternativeText"].string
         
         var legs: [Leg] = []
         let jsonLegs = tripJson["legs"].arrayValue
@@ -899,7 +900,8 @@ public class SbbProvider: AbstractNetworkProvider {
             let legType = legJson["__typename"].stringValue
             switch legType {
             case "PTRideLeg":
-                let publicLeg = try parsePublicLeg(legJson: legJson["serviceJourney"], legId: "\(legId)", tripId: id, occupancyClass: occupancyClass)
+                let isFirstPublicLeg = legs.filter( { $0 is PublicLeg }).count == 0
+                let publicLeg = try parsePublicLeg(legJson: legJson["serviceJourney"], legId: "\(legId)", tripId: id, occupancyClass: occupancyClass, tripStatusText: isFirstPublicLeg ? alternateText : nil)
                 // Workaround for when AccessLeg does not contain any coordinates
                 if legs.count > 0, let previousLeg = legs[legs.count - 1] as? IndividualLeg, previousLeg.arrival.coord == nil {
                     legs.removeLast()
@@ -960,7 +962,7 @@ public class SbbProvider: AbstractNetworkProvider {
         completion(Trip(id: "", from: from, to: to, legs: legs, duration: TimeInterval(duration * 60), fares: [], refreshContext: refreshContext))
     }
     
-    private func parsePublicLeg(legJson: JSON, legId: String, tripId: String?, occupancyClass: String) throws -> PublicLeg {
+    private func parsePublicLeg(legJson: JSON, legId: String, tripId: String?, occupancyClass: String, tripStatusText: String? = nil) throws -> PublicLeg {
         let line = gql_parseLine(from: legJson["serviceProducts", 0])
         let destination: Location?
         if let destinationName = legJson["direction"].string {
@@ -1006,6 +1008,9 @@ public class SbbProvider: AbstractNetworkProvider {
         guard let arrival = stops.removeLast().arrival else { throw ParseError(reason: "failed to parse leg arrival") }
         
         var messages = Set<String>()
+        if let tripStatusText {
+            messages.insert(tripStatusText)
+        }
         for situationJson in legJson["situations"].arrayValue {
             for broadcastJson in situationJson["broadcastMessages"].arrayValue {
                 guard let detail = broadcastJson["detail"].string?.stripHTMLTags() else { continue }
