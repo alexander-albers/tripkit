@@ -4,7 +4,7 @@ import Foundation
 public class OebbProvider: AbstractHafasClientInterfaceProvider {
     
     static let API_BASE = "https://fahrplan.oebb.at/gate"
-    static let PRODUCTS_MAP: [Product?] = [.highSpeedTrain, .highSpeedTrain, .highSpeedTrain, .highSpeedTrain, .regionalTrain, .suburbanTrain, .bus, .ferry, .subway, .tram, .highSpeedTrain, .onDemand, .highSpeedTrain]
+    static let PRODUCTS_MAP: [Product?] = [.highSpeedTrain, .bus, .highSpeedTrain, .highSpeedTrain, .regionalTrain, .suburbanTrain, .bus, .ferry, .subway, .tram, .highSpeedTrain, .onDemand, .highSpeedTrain]
     
     public override var supportedLanguages: Set<String> { ["de"] }
     
@@ -61,6 +61,16 @@ public class OebbProvider: AbstractHafasClientInterfaceProvider {
             return (m[0], m[1])
         }
         return super.split(address: address)
+    }
+    
+    /// Product class of rail replacement services "Schienenersatzverkehr"
+    static let CLS_SERVICE_REPLACEMENT = 2
+    static let STYLE_SERVICE_REPLACEMENT = LineStyle(shape: .rounded, backgroundColor: LineStyle.parseColor("#ebc81e"), foregroundColor: LineStyle.black)
+    
+    override func newLine(id: String?, network: String?, product: Product?, cls: Int?, name: String?, shortName: String?, number: String?, vehicleNumber: String?) -> Line {
+        let line = super.newLine(id: id, network: network, product: product, cls: cls, name: name, shortName: shortName, number: number, vehicleNumber: vehicleNumber)
+        guard cls == OebbProvider.CLS_SERVICE_REPLACEMENT else { return line }
+        return Line(id: line.id, network: line.network, product: line.product, label: number ?? line.label, name: line.name, number: line.number, vehicleNumber: line.vehicleNumber, style: OebbProvider.STYLE_SERVICE_REPLACEMENT, attr: [.serviceReplacement], message: line.message)
     }
     
     override func getWagonSequenceContext(line: Line, departureStop: StopEvent) -> QueryWagonSequenceContext? {
