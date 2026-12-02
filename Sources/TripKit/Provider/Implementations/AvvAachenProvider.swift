@@ -18,7 +18,7 @@ public class AvvAachenProvider: AbstractHafasClientInterfaceProvider {
     override func split(stationName: String?) -> (String?, String?) {
         guard let stationName = stationName else { return super.split(stationName: nil) }
         if let m = stationName.match(pattern: P_SPLIT_NAME_FIRST_COMMA) {
-            if m[1] == "AC" {
+            if m[1] == "AC" || m[1] == "Aachen" {
                 return ("Aachen", m[0])
             } else {
                 return (m[0], m[1])
