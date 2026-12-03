@@ -30,7 +30,7 @@ public class OebbProvider: AbstractHafasClientInterfaceProvider {
         apiVersion = "1.54"
         apiClient = ["id": "OEBB", "type": "WEB", "name": "webapp", "l": "vs_webapp", "v": 22001]
         styles = [
-            "WESTbahn Management GmbH|I": LineStyle(shape: .rect, backgroundColor: LineStyle.white, foregroundColor: LineStyle.parseColor("#0077b5"), borderColor: LineStyle.parseColor("#0077b5")),
+            "Westbahn Management GmbH|I": LineStyle(shape: .rect, backgroundColor: LineStyle.white, foregroundColor: LineStyle.parseColor("#0077b5"), borderColor: LineStyle.parseColor("#0077b5")),
             "CAT - CityAirportTrain|R": LineStyle(shape: .rect, backgroundColor: LineStyle.parseColor("#7bbc36"), foregroundColor: LineStyle.white, borderColor: 0),
         ]
     }
