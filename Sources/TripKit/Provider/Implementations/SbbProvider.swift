@@ -2043,7 +2043,8 @@ public class SbbProvider: AbstractNetworkProvider {
             let subtype = d[6] * 10 + d[7]
 
             if typeCode == 50 && subtype == 43 { return .DOMINO }   // NPZ Domino coaches
-            if typeCode == 50 && subtype == 94 { return .IC2000 }   // IC2000 double-deck coaches
+            // IC2000 double-deck coaches, except for the single-deck Bt EW IV control cars (28-94), which are handled as standard coaches below
+            if typeCode == 50 && subtype == 94 && !(category == 2 && deck == 8) { return .IC2000 }
             if deck == 6 {
                 return (subtype == 33 || subtype == 73) ? .DPZ : nil  // DPZ / DPZplus incl. low-floor intermediate coaches
             }
