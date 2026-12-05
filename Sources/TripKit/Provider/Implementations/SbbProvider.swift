@@ -1969,7 +1969,7 @@ public class SbbProvider: AbstractNetworkProvider {
     /// - https://www.sbb.ch/de/reiseinformationen/services-im-zug/unsere-zuege.html
     /// - https://data.sbb.ch/explore/dataset/rollmaterial/information/
     public enum TrainType {
-        case GIRUNO, ASTORO, FV_DOSTO, ICN, IC2000, IR_DOSTO_NEW, IR_DOSTO, STANDARD_COACH, FLIRT_EVO, FLIRT, REGIO_DOSTO, DOMINO, SEETALER, GTW_SEETAL, DPZ, DTZ, MOUETTE
+        case GIRUNO, ASTORO, FV_DOSTO, ICN, IC2000, IR_DOSTO_NEW, IR_DOSTO, EW_IV, FLIRT_EVO, FLIRT, REGIO_DOSTO, DOMINO, SEETALER, GTW_SEETAL, DPZ, DTZ, MOUETTE
 
         /// Determines the train type from a UIC vehicle number (12 digits, e.g. "94 85 0 511 014-8").
         ///
@@ -2050,7 +2050,7 @@ public class SbbProvider: AbstractNetworkProvider {
             }
             switch category {
             case 1, 2, 3, 8:
-                return subtype == 35 ? nil : .STANDARD_COACH         // 35 = old NPZ coaches without Domino refurbishment
+                return subtype == 35 ? nil : .EW_IV         // 35 = old NPZ coaches without Domino refurbishment
             default:
                 return nil
             }
