@@ -534,6 +534,7 @@ public class SbbProvider: AbstractNetworkProvider {
         default: travelDirection = nil
         }
         var wagonGroups: [WagonGroup] = []
+        var previousWagonHadNoPassage = false
         for wagonGroupJson in formationJson["trainGroups"].arrayValue {
             let destination = wagonGroupJson["destination"].string
             var wagons: [Wagon] = []
@@ -587,10 +588,14 @@ public class SbbProvider: AbstractNetworkProvider {
                         uics.append(uic)
                     }
                     
-                    // No passage to the next wagon marks the end of a wagon group (e.g. two coupled multiple units)
-                    if wagonJson["displayNoPassageIcon"].boolValue {
+                    // No passage to the next wagon marks the end of a wagon group (e.g. two coupled multiple units).
+                    // The flag may be set on both wagons adjacent to the gap. If the previous wagon was already flagged,
+                    // this flag refers to the gap in front of this wagon, so it belongs to the following group.
+                    let noPassage = wagonJson["displayNoPassageIcon"].boolValue
+                    if noPassage && !previousWagonHadNoPassage {
                         appendWagonGroup()
                     }
+                    previousWagonHadNoPassage = noPassage
                 }
             }
             
