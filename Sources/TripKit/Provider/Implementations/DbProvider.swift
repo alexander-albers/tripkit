@@ -547,12 +547,17 @@ public class DbProvider: AbstractNetworkProvider {
         let path = DbProvider.API_BASE + path
         let urlBuilder = UrlBuilder(path: path, encoding: requestUrlEncoding)
         let headers = [
-            "Accept": contentType,
-            "Content-Type": contentType,
-            "X-Correlation-ID": correlationID
+            "accept": contentType,
+            "content-type": contentType,
+            "x-correlation-id": correlationID,
+            //"x-device-os-version": "27.2.1",
+            //"x-device-os-name": "iOS",
+            //"x-app-version": "26.22.0",
+            //"x-device-model": "iPhone19,2",
+            "accept-language": queryLanguage ?? supportedLanguages.first!
         ]
         
-        let httpRequest = HttpRequest(urlBuilder: urlBuilder).setHeaders(headers)
+        let httpRequest = HttpRequest(urlBuilder: urlBuilder).setHeaders(headers)//.setUserAgent("DBNavigator/iOS/26.22.0")
         if let content {
             httpRequest.setPostPayload(encodeJson(dict: content, requestUrlEncoding: requestUrlEncoding))
         }
