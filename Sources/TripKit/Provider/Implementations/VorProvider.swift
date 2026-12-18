@@ -3,7 +3,7 @@ import Foundation
 // Verkehrsverbund Ost-Region (Lower Austria and Burgenland, AT)
 public class VorProvider: AbstractHafasClientInterfaceProvider {
     
-    static let API_BASE = "https://anachb.vor.at/bin/"
+    static let API_BASE = "https://anachb.vor.at/hamm/gate/"
     static let PRODUCTS_MAP: [Product?] = [.highSpeedTrain, .suburbanTrain, .subway, nil, .tram, .regionalTrain, .bus, .bus, .tram, .ferry, .onDemand, .bus, .regionalTrain, nil, nil, nil]
     
     public override var supportedLanguages: Set<String> { ["de", "en"] }
@@ -11,9 +11,9 @@ public class VorProvider: AbstractHafasClientInterfaceProvider {
     public init(apiAuthorization: [String: Any]) {
         super.init(networkId: .VOR, apiBase: VorProvider.API_BASE, productsMap: VorProvider.PRODUCTS_MAP)
         self.apiAuthorization = apiAuthorization
+        self.mgateEndpoint = VorProvider.API_BASE
         apiVersion = "1.52"
-        apiClient = ["id": "VAO", "type": "WEB", "name": "webapp", "l": "vs_anachb"]
-        extVersion = "VAO.9"
+        apiClient = ["id": "HAFAS", "type": "WEB", "name": "Routenplaner VOR AnachB", "l": "vs_anachb"]
         
         styles = [
             "SS1": LineStyle(shape: .rounded, backgroundColor: LineStyle.parseColor("#1e5cb3"), foregroundColor: LineStyle.white),
