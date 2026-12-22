@@ -3,7 +3,7 @@ import Foundation
 /// Verkehrsverbund Berlin-Brandenburg (DE)
 public class VbbProvider: AbstractHafasClientInterfaceProvider {
     
-    static let API_BASE = "https://fahrinfo.vbb.de/bin/"
+    static let API_BASE = "https://vbb.hafas.cloud/gate"
     static let PRODUCTS_MAP: [Product?] = [.suburbanTrain, .subway, .tram, .bus, .ferry, .highSpeedTrain, .regionalTrain, .onDemand, nil, nil]
 
     public override var supportedLanguages: Set<String> { ["de", "en"] }
@@ -12,8 +12,9 @@ public class VbbProvider: AbstractHafasClientInterfaceProvider {
         super.init(networkId: .VBB, apiBase: VbbProvider.API_BASE, productsMap: VbbProvider.PRODUCTS_MAP)
         requestUrlEncoding = .utf8
         self.apiAuthorization = apiAuthorization
+        self.mgateEndpoint = VbbProvider.API_BASE
         apiVersion = "1.45"
-        apiClient = ["id": "VBB", "type": "WEB", "name": "webapp"]
+        apiClient = ["id": "HAFAS", "type": "WEB", "name": "VBB_Fahrinfo_PROD", "l": "vs_webapp"]
         
         styles = [
             "SS1": LineStyle(backgroundColor: LineStyle.rgb(221, 77, 174), foregroundColor: LineStyle.white),
